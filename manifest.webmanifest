@@ -1,0 +1,17 @@
+{
+  "name": "WHISK's Tree",
+  "short_name": "WHISK's Tree",
+  "description": "Ghi nhận công sức đội WHISK Matcha",
+  "lang": "vi",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#C9EBFF",
+  "theme_color": "#8FD3FF",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
