@@ -150,7 +150,7 @@ function gui(b,fn,args,ok,o){o=o||{};if(b&&b.getAttribute('data-busy'))return;va
  call.apply(null,[fn].concat(args)).then(function(r){mo();if(r&&r.ok===false){toast(r.error||o.okFalse||'Chưa lưu được. Em thử lại nhé.',true);return}if(ok)ok(r)},function(e){mo();toast(loiGui(e),true)})}
  
 function loiTai(el,e,retry){if(!el)return;el.innerHTML='<div class="glass empty" role="alert"><div style="font-weight:800;color:#15181C;margin-bottom:6px">Chưa tải được dữ liệu</div><div>'+esc(loiMang(e)?'Mạng đang yếu hoặc mất kết nối.':'Lỗi: '+String(e&&e.message||e||''))+'</div><button class="b3 full" data-retry style="margin-top:12px">Thử lại</button></div>';el.querySelector('[data-retry]').onclick=retry}
-function logoutLocal(){try{localStorage.removeItem('wt_token')}catch(e){}S.token=null;S.data=null;if(window.musicStop)musicStop();AU.started=false;renderLogin()}
+function logoutLocal(){try{wtCache.clear()}catch(e){}try{localStorage.removeItem('wt_token')}catch(e){}S.token=null;S.data=null;if(window.musicStop)musicStop();AU.started=false;renderLogin()}
 function btn(t,cls,attrs){return '<button class="'+(cls||'b3')+'" '+(attrs||'')+'><span style="position:relative">'+t+'</span></button>'}
 function medal(name,cap,size,img){var c=LV[cap]||['','#9FB4C2','#5B6E7D'];var ini=String(name||'?').trim().split(/\s+/).slice(-2).map(function(w){return w[0]}).join('').toUpperCase();size=size||44;
  return '<span class="medal" style="width:'+size+'px;height:'+size+'px;font-size:'+Math.round(size*.34)+'px;background:radial-gradient(circle at 32% 28%,'+c[1]+','+c[2]+' 70%)">'+(img?avi(img):esc(ini))+'</span>'}
@@ -193,7 +193,12 @@ function renderLogin(){
  '<form id="lf" class="glass stack in"><div><label class="lb" for="u">Tên đăng nhập</label><input class="inp" id="u" autocomplete="username" autocapitalize="none"></div><div><label class="lb" for="p">Mật khẩu</label><input class="inp" id="p" type="password" autocomplete="current-password"></div>'+btn('Vào cây của em','b3 full','type="submit"')+'<div class="muted" style="text-align:center">Quên mật khẩu? Nhắn quản lý để đặt lại.<br><span style="opacity:.7">Phiên bản '+APP_VER+'</span></div></form></div>';
  $('#lf').onsubmit=function(e){e.preventDefault();var b=this.querySelector('button');gui(b,'login',[$('#u').value,$('#p').value],function(r){S.token=r.token;try{localStorage.setItem('wt_token',r.token)}catch(e){}load()},{busy:'Đang đăng nhập...',okFalse:'Sai tên đăng nhập hoặc mật khẩu.'})}}
 
-function load(){$('#app').innerHTML='<div class="spin" role="status" aria-label="Đang tải"></div>';call('home',S.token).then(function(d){S.data=d;S.tab=homeTab();if(S.tab==='ad'){if(d.me.canDoiMatKhau)return renderAcc(true);return renderAdmin()}renderHome();if(d.me.canDoiMatKhau)renderAcc(true)}).catch(function(e){$('#app').innerHTML='<div class="page"><div id="lerr" style="margin-top:22vh"></div></div>';loiTai($('#lerr'),e,load)})}
+var wtCache={get:function(){try{var t=S.token;var r=JSON.parse(localStorage.getItem('wt_c_home')||'null');return r&&r.t===t?r.d:null}catch(e){return null}},set:function(d){try{localStorage.setItem('wt_c_home',JSON.stringify({t:S.token,d:d}))}catch(e){}},clear:function(){try{localStorage.removeItem('wt_c_home')}catch(e){}}};
+function load(){var cd=wtCache.get(),shown=false;
+ function full(d){S.data=d;S.tab=homeTab();if(S.tab==='ad'){if(d.me.canDoiMatKhau)return renderAcc(true);return renderAdmin()}renderHome();if(d.me.canDoiMatKhau)renderAcc(true)}
+ if(cd&&cd.me&&!cd.me.canDoiMatKhau){S.data=cd;S.tab=homeTab();if(S.tab!=='ad'){shown=true;renderHome()}}
+ if(!shown)$('#app').innerHTML='<div class="spin" role="status" aria-label="Đang tải"></div>';
+ call('home',S.token).then(function(d){var same=shown&&JSON.stringify(d)===JSON.stringify(cd);wtCache.set(d);if(same)return;if(shown&&S.tab!==homeTab()&&S.data!==cd)return;full(d)}).catch(function(e){if(shown){toast('Đang hiện số lần trước, chưa cập nhật được.',true);return}$('#app').innerHTML='<div class="page"><div id="lerr" style="margin-top:22vh"></div></div>';loiTai($('#lerr'),e,load)})}
 
  
  
