@@ -181,7 +181,7 @@ function homeTab(){return S.data&&S.data.me&&S.data.me.vaiTro==='admin'?'ad':'ho
 function nav(){var t=[['home','Cây của em'],['rank','Xếp hạng'],['thanks','Cảm ơn'],['gopy','Góp ý']];var me=S.data&&S.data.me;if(me&&me.vaiTro==='admin')t=[['ad','Admin'],['rank','Xếp hạng'],['ql','Quản lý']];else if(me&&me.vaiTro==='ql')t.push(['ql','Quản lý']);
  return '<nav class="tabs glass" aria-label="Điều hướng">'+t.map(function(x){return '<a href="#" data-tab="'+x[0]+'" class="'+(S.tab===x[0]?'on':'')+'"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="'+ICON[x[0]]+'" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'+x[1]+'</a>'}).join('')+'</nav>'}
 function bindNav(){document.querySelectorAll('nav.tabs a').forEach(function(a){a.onclick=function(e){e.preventDefault();go(a.dataset.tab)}})}
-function go(tab){S.tab=tab;({home:renderHome,rank:renderRank,thanks:renderThanks,gopy:renderGopY,ql:renderQL,ad:function(){renderAdmin()},chitiet:function(){renderChiTiet()},khieunai:renderKhieuNai,acc:renderAcc})[tab]()}
+function go(tab){S.tab=tab;({home:renderHome,rank:renderRank,thanks:renderThanks,gopy:renderGopY,ql:renderQL,ad:function(){renderAdmin()},chitiet:function(){renderChiTiet()},khieunai:renderKhieuNai,acc:renderAcc,baoloi:function(){renderBaoLoi('')}})[tab]()}
  
 function shell(inner){$('#app').innerHTML='<div class="page">'+inner+'</div>'+nav();bindNav();window.scrollTo(0,0)}
 function header(title,back){return '<div class="row" style="margin-bottom:16px">'+(back?'<button class="b3g" id="back" aria-label="Quay lại" style="width:44px;min-height:44px;padding:0;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 26 26"><path d="M16 5 8 13l8 8" fill="none" stroke="#3A4048" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>':'')+'<div class="h1">'+title+'</div></div>'}
@@ -215,7 +215,7 @@ function renderHome(){
  var plus=tang>0?'<div class="plus">+'+String(tang).replace('.',',')+'</div>'+[[-34,-30,'#FFD84D'],[30,-36,'#7CC64A'],[40,6,'#6EC3FF'],[-40,8,'#FFD84D']].map(function(s,i){return '<span class="spark" style="right:20%;top:26%;background:'+s[2]+';--x:'+s[0]+'px;--y:'+s[1]+'px;animation-delay:'+(i*.25)+'s"></span>'}).join(''):'';
  var h='<div class="row" style="justify-content:space-between"><div><div class="sub">WHISK’s Tree '+APP_VER+' · '+esc(me.chiNhanh)+(d.cheDo==='chay-thu'?' · chạy thử':'')+'</div><div class="h1">Chào '+esc(me.tenGoi)+'</div></div><div class="row" style="gap:8px">'+musicHTML()+'<button class="b3g" id="acc" aria-label="Tài khoản" style="padding:0;width:48px;min-height:48px;border-radius:24px">'+medal(me.tenGoi,cap,44,me.avatar)+'</button></div></div>'+
  '<div style="position:relative;margin-top:6px"><div class="fl" style="display:flex;justify-content:center;animation-name:floaty">'+pot(cap,200)+'</div>'+plus+'</div><div class="island"><div class="side"></div><div class="top"></div><div class="shadow"></div></div>'+
- '<div class="stack" style="margin-top:26px">';
+ '<div class="stack" style="margin-top:26px">'+'<button class="b3g full in" id="blh" style="min-height:56px;justify-content:flex-start;text-align:left"><span style="position:relative">Báo lỗi hoặc sự cố quầy<span class="muted" style="display:block;font-weight:600">Tự nhận lỗi đúng hạn: +1 điểm dũng cảm</span></span></button>';
  if(!p){h+='<div class="glass in empty">Cây của em đang được gieo. Điểm đầu tiên sẽ hiện sau đêm nay, khi hệ thống chấm xong.</div>'}
  else{
   h+='<div><div class="glass in row" style="gap:14px">'+'<span class="medal" style="width:56px;height:56px;font-size:24px;background:radial-gradient(circle at 32% 28%,'+lv[1]+','+lv[2]+' 70%)">'+cap+'</span><div style="flex:1"><div class="muted" style="font-weight:700">Cấp hiện tại</div><div class="h2">'+lv[0]+'</div></div><div style="text-align:right"><div class="muted" style="font-weight:700">Hạng chi nhánh</div><div class="num" style="font-size:28px;color:#2F7F2A">'+(p.hang||'–')+'<span style="font-size:16px;color:#5B6470">/'+(p.soNguoi||'')+'</span></div></div></div></div>'
@@ -227,7 +227,7 @@ function renderHome(){
  if(d.camOn.length)h+='<div class="glass in" style="animation-delay:.4s"><div style="font-weight:800;margin-bottom:6px">Lời cảm ơn em nhận được</div>'+d.camOn.slice(0,3).map(function(c){return '<div style="padding:6px 0;font-size:13.5px">“'+esc(c.lyDo)+'”<div class="muted">'+esc(c.tu)+' · '+esc(c.ngay)+'</div></div>'}).join('')+'</div>';
  h+='</div>';
  shell(h);
- $('#acc').onclick=function(){go('acc')};
+ $('#acc').onclick=function(){go('acc')};$('#blh').onclick=function(){go('baoloi')};
  if($('#ctx'))$('#ctx').onclick=function(){renderChiTiet('','home')};if($('#ctv'))$('#ctv').onclick=function(){renderChiTiet('','home','ngay')};
   
  if($('#dung'))$('#dung').onclick=function(){lsSet('wt_hieu',den);this.remove();$('#hq').textContent='Thấy chỗ nào chưa đúng?'};
@@ -307,7 +307,7 @@ function renderAcc(bat){var me=S.data.me;var h=header(bat?'Đổi mật khẩu l
  $('#pf').onsubmit=function(e){e.preventDefault();gui(this.querySelector('button[type=submit]'),'doiMatKhau',[S.token,$('#p0').value,$('#p1').value],function(){S.data.me.canDoiMatKhau=false;go(homeTab());S.skipPop=true;win('Đã đổi mật khẩu','Từ giờ chỉ em biết mật khẩu này.')})}}
 
  
-function renderQL(sub){S.qsub=sub||S.qsub||'kn';shell(header('Quản lý')+'<div id="ld"><div class="spin" style="margin-top:20vh"></div></div>');call('quanLy',S.token).then(function(d){S.ql=d;var t=[['kn','Khiếu nại ('+d.khieuNai.length+')'],['viec','Việc gần đây'],['dg','Đánh giá tuần'],['loi','Lỗi / cộng trừ'],['gy','Góp ý'],['mk','Mật khẩu']];
+function renderQL(sub){S.qsub=sub||S.qsub||'kn';shell(header('Quản lý')+'<div id="ld"><div class="spin" style="margin-top:20vh"></div></div>');call('quanLy',S.token).then(function(d){S.ql=d;var t=[['kn','Khiếu nại ('+d.khieuNai.length+')'],['bc','Báo lỗi'],['viec','Việc gần đây'],['dg','Đánh giá tuần'],['loi','Lỗi / cộng trừ'],['gy','Góp ý'],['mk','Mật khẩu']];
  var h=header('Quản lý')+'<div class="tabbar chips" style="flex-wrap:nowrap;margin-bottom:12px">'+t.map(function(x){return '<button class="chip'+(S.qsub===x[0]?' on':'')+'" data-q="'+x[0]+'" style="white-space:nowrap">'+x[1]+'</button>'}).join('')+'</div><div class="stack" id="qb"></div>';
  shell(h);document.querySelectorAll('[data-q]').forEach(function(b){b.onclick=function(){S.qsub=b.dataset.q;renderQL()}});
  var opt=d.nhanVien.map(function(n){return '<option value="'+n.ma+'">'+esc(n.ten)+' · '+n.chiNhanh+'</option>'}).join(''),q=$('#qb'),x='';
@@ -318,7 +318,8 @@ function renderQL(sub){S.qsub=sub||S.qsub||'kn';shell(header('Quản lý')+'<div
   '<div class="glass stack"><b>Cộng / trừ điểm</b><select class="inp" id="cm">'+opt+'</select><div class="chips"><button class="chip" data-p="5|Nhận ca gấp cứu quán">+5 nhận ca gấp</button><button class="chip" data-p="-10|Báo nghỉ gấp dưới 24 giờ">−10 nghỉ gấp</button></div><input class="inp" id="cd" type="number" placeholder="Số điểm (vd 5 hoặc -10)"><input class="inp" id="cl" placeholder="Lý do">'+btn('Lưu','b3 full','id="cs"')+'</div>'}
  if(S.qsub==='gy'){x=d.gopY.length?d.gopY.map(function(g){return '<div class="glass" style="font-size:13.5px"><div class="muted">'+esc(g.ngay)+' · '+esc(g.ten)+' · '+esc(g.loai)+(g.chon?' · '+esc(g.chon):'')+'</div>'+(g.cauHoi?'<div style="font-weight:700">'+esc(g.cauHoi)+'</div>':'')+'<div>'+esc(g.noiDung)+'</div></div>'}).join(''):'<div class="glass empty">Chưa có góp ý.</div>'}
  if(S.qsub==='mk'){x='<div class="glass stack"><b>Đặt lại mật khẩu cho nhân viên</b><select class="inp" id="mm">'+opt+'</select>'+btn('Tạo mật khẩu tạm','b3 full','id="ms"')+'<div id="mo" class="muted"></div></div>'}
- q.innerHTML=x;
+ if(S.qsub==='bc'){x='<div id="qbc" class="stack"><div class="spin" style="margin:10vh auto"></div></div>'}
+ q.innerHTML=x;if(S.qsub==='bc')qlBC();
  q.querySelectorAll('[data-ok],[data-no]').forEach(function(b){b.onclick=function(){var id=b.dataset.ok||b.dataset.no;var dongY=!!b.dataset.ok;gui(b,'qlXuLyKhieuNai',[S.token,id,!!b.dataset.ok,(q.querySelector('[data-r="'+id+'"]')||{}).value],function(){win('Đã trả lời',dongY?'Điểm chưa tự đổi. Nhớ cộng/trừ hoặc gạch việc ở mục tương ứng.':'');renderQL()},{okFalse:'Không tìm thấy khiếu nại này hoặc chưa lưu được.'})}});
  q.querySelectorAll('[data-g]').forEach(function(b){b.onclick=function(){gui(b,'qlGachViec',[S.token,b.dataset.g,b.dataset.st!=='gach'],function(){renderQL()},{okFalse:'Chưa đổi được việc này. Anh/chị thử lại nhé.'})}});
  q.querySelectorAll('[data-ds]').forEach(function(b){b.onclick=function(){var v=q.querySelector('[data-d="'+b.dataset.ds+'"]').value;gui(b,'qlChamTuan',[S.token,b.dataset.ds,v,''],function(){win('Đã lưu')},{busy:'...'})}});
@@ -443,7 +444,7 @@ function renderChiTiet(ma,back,view){S.ctBack=back||S.ctBack||homeTab();shell(he
   draw(view==='ngay'?'ngay':'phan');document.querySelectorAll('#ctf [data-v]').forEach(function(b){b.onclick=function(){document.querySelectorAll('#ctf .chip').forEach(function(c){c.classList.remove('on')});b.classList.add('on');draw(b.dataset.v)}})
  }).catch(function(e){loiTai($('#ld'),e,function(){renderChiTiet(ma,back,view)})})}
 
-var APP_VER='V1.3b';
+var APP_VER='V2.0';
  
 var AU={ctx:null,master:null,music:null,on:false,started:false,timer:null,step:0};
 AU.on=lsGet('wt_music')==='on';
@@ -492,6 +493,59 @@ function afterWin(){if(S.popDone||!S.data||!S.data.me||S.data.me.vaiTro==='admin
 sky();
 if(S.token)load();else renderLogin();
 </script>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+/* WHISK's Tree V2 - giao diện Báo lỗi (BẢN THỬ). patch_ui.py chèn file này vào index.html, ngay trước thẻ đóng script cuối. */
+var BL_TT={cho:'Chờ quản lý xác nhận','da-xac-nhan':'Quản lý đã xác nhận','khong-phai-loi':'Quản lý xác nhận không phải lỗi',moi:'Sự cố mới, chờ quản lý','dang-xu-ly':'Quản lý đang xử lý',xong:'Đã xử lý xong'};
+function blList(ds){if(!ds||!ds.length)return '';return '<div class="glass"><div style="font-weight:800;margin-bottom:6px">Em đã báo (30 ngày)</div>'+ds.map(function(b){return '<div style="padding:7px 0;border-bottom:1px dashed #DCE3E8;font-size:13px"><b>'+esc(b.ngay)+' '+esc(b.gio)+'</b> · '+esc(b.loaiTen)+(b.khau?' · '+esc(b.khau):'')+'<div>'+esc(b.noiDung)+'</div><div class="muted">'+(BL_TT[b.trangThai]||esc(b.trangThai))+(b.mucQL!==''&&b.mucQL!=null&&b.trangThai==='da-xac-nhan'?' · mức '+esc(b.mucQL):'')+(b.ghiChuQL?' · '+esc(b.ghiChuQL):'')+'</div></div>'}).join('')+'</div>'}
+function renderBaoLoi(loai){S.bl=loai||'';shell(header(S.bl==='ly'?'Lỗi ly, lỗi khách':S.bl==='su-co'?'Sự cố quầy':'Báo lỗi',true)+'<div id="blb"><div class="spin" style="margin-top:20vh"></div></div>');
+ $('#back').onclick=function(){if(S.bl)renderBaoLoi('');else go('home')};
+ call('baoCaoCuaEm',S.token).then(function(d){var q=$('#blb');if(!q)return;var L=d.luaChon,x='',n=new Date(),gio=('0'+n.getHours()).slice(-2)+':'+('0'+n.getMinutes()).slice(-2);
+  if(!S.bl){
+   q.innerHTML='<div class="stack"><div class="glass in" style="font-size:13.5px;line-height:1.5"><b>Nhận lỗi là dũng cảm.</b> Tự báo lỗi của em trong 30 phút hoặc trước khi hết ca: lỗi nhẹ không trừ điểm, mức 2 chỉ trừ một nửa, và em được <b>+1 điểm dũng cảm</b>. Giấu lỗi mới bị trừ.</div>'+
+    '<button class="b3 full" data-l="ly" style="min-height:64px;font-size:16px"><span style="position:relative">Lỗi ly, lỗi khách</span></button>'+
+    '<button class="b3g full" data-l="su-co" style="min-height:64px;font-size:16px"><span style="position:relative">Sự cố quầy: máy, nguyên liệu, app giao hàng</span></button>'+blList(d.ds)+'</div>';
+   q.querySelectorAll('[data-l]').forEach(function(b){b.onclick=function(){renderBaoLoi(b.dataset.l)}});return}
+  if(S.bl==='ly'){
+   var opt='<option value="">Em làm ly này</option>'+(d.dongNghiep||[]).map(function(m){return '<option value="'+esc(m.ma)+'">'+esc(m.ten)+(m.cungCa?' (cùng ca)':'')+'</option>'}).join('');
+   x='<div class="stack"><div class="glass in"><div style="font-weight:800;margin-bottom:8px">Khách biết chưa?</div>'+chipsHTML(['Khách phàn nàn','Em tự phát hiện trước khi tới khách'],'bk')+'</div>'+
+    '<div class="glass in"><div style="font-weight:800;margin-bottom:8px">Kênh</div>'+chipsHTML(L.kenh,'bkn')+'</div>'+
+    '<div class="glass in"><div class="row" style="gap:10px"><div style="flex:1"><label class="lb" for="bg">Lúc mấy giờ</label><input class="inp" type="time" id="bg" value="'+gio+'"></div><div style="flex:2"><label class="lb" for="bd">Tên khách hoặc mã đơn</label><input class="inp" id="bd" placeholder="Không bắt buộc"></div></div>'+
+    '<label class="lb" for="bn" style="margin-top:10px">Chuyện gì xảy ra</label><textarea class="ta" id="bn" rows="3" placeholder="Ví dụ: khách Grab nhắn matcha latte bị vón bột, ly làm lúc 14h20"></textarea></div>'+
+    '<div class="glass in"><div style="font-weight:800;margin-bottom:8px">Lỗi ở khâu</div>'+chipsHTML(L.khau,'bkh')+'</div>'+
+    '<div class="glass in"><div style="font-weight:800;margin-bottom:8px">Đã xử lý</div>'+chipsHTML(L.xuLy,'bx')+'<input class="inp" id="bt" type="number" min="0" step="1000" inputmode="numeric" placeholder="Số tiền bù hoặc hoàn (nếu có)" style="margin-top:10px"></div>'+
+    '<div class="glass in"><label class="lb" for="bl">Ai làm ly</label><select class="inp" id="bl">'+opt+'</select><div class="muted" style="margin-top:6px">Báo hộ bạn khác thì em không bị trừ gì.</div><label class="lb" for="ba" style="margin-top:10px">Link ảnh tin khách hoặc ly (nếu có)</label><input class="inp" id="ba" placeholder="Dán link ảnh"></div>'+
+    btn('Gửi báo lỗi','b3 full','id="bs"')+'</div>';
+   q.innerHTML=x;var gk=bindChips(q,'bk'),gkn=bindChips(q,'bkn'),gkh=bindChips(q,'bkh'),gx=bindChips(q,'bx');
+   $('#bs').onclick=function(){var k=gk()[0];if(!k){toast('Em chọn khách biết chưa nhé');return}if(k==='Khách phàn nàn'&&!gkn()[0]){toast('Khách phàn nàn qua kênh nào?');return}if(!gkh()[0]){toast('Lỗi ở khâu nào?');return}
+    gui(this,'guiBaoCao',[S.token,{loai:k==='Khách phàn nàn'?'khach':'tu-phat-hien',gio:$('#bg').value,kenh:gkn()[0]||'',khachDon:$('#bd').value,noiDung:$('#bn').value,khau:gkh()[0],xuLy:gx()[0]||'',tienBu:$('#bt').value,nguoiLam:$('#bl').value,anh:$('#ba').value}],
+     function(r){win('Đã gửi quản lý',r.dungHan==='Y'?'Báo đúng hạn. Cảm ơn em đã dũng cảm.':'Đã ghi nhận. Lần sau báo trong 30 phút để được tính đúng hạn nhé.');renderBaoLoi('')})};
+   return}
+  x='<div class="stack"><div class="glass in"><div style="font-weight:800;margin-bottom:8px">Sự cố gì</div>'+chipsHTML(L.suCo,'sk')+'</div>'+
+   '<div class="glass in"><div style="font-weight:800;margin-bottom:8px">Ảnh hưởng</div>'+chipsHTML(L.anhHuong,'sa')+'</div>'+
+   '<div class="glass in"><label class="lb" for="sn">Mô tả ngắn</label><textarea class="ta" id="sn" rows="3" placeholder="Ví dụ: máy xay cà phê kêu to, xay không mịn từ 9h"></textarea><label class="lb" for="sp" style="margin-top:10px">Link ảnh (nếu có)</label><input class="inp" id="sp" placeholder="Dán link ảnh"></div>'+
+   '<div class="muted" style="padding:0 6px">Sự cố quầy không tính điểm ai. Quản lý chi nhánh nhận ngay.</div>'+btn('Gửi quản lý','b3 full','id="ss"')+'</div>';
+  q.innerHTML=x;var sk=bindChips(q,'sk'),sa=bindChips(q,'sa');
+  $('#ss').onclick=function(){if(!sk()[0]){toast('Em chọn loại sự cố nhé');return}gui(this,'guiBaoCao',[S.token,{loai:'su-co',khau:sk()[0],anhHuong:sa()[0]||'',noiDung:$('#sn').value,anh:$('#sp').value}],function(){win('Đã báo quản lý');renderBaoLoi('')})};
+ }).catch(function(e){loiTai($('#blb'),e,function(){renderBaoLoi(S.bl)})})}
+function qlBC(){call('qlBaoCao',S.token).then(function(d){var el=$('#qbc');if(!el)return;
+ var muc='<option value="">Chọn mức</option><option value="0">Không phải lỗi</option><option value="1">Mức 1 – nhắc</option><option value="2">Mức 2 – trừ 5 (tự báo trừ một nửa)</option><option value="3">Mức 3 – mất thưởng tháng</option><option value="4">Mức 4 – xem xét nghỉ việc</option>';
+ var head=function(b){return '<div class="muted">'+esc(b.ngay)+' '+esc(b.gio)+' · '+esc(b.chiNhanh)+' · '+esc(b.loaiTen)+(b.kenh?' · '+esc(b.kenh):'')+'</div>'};
+ var body=function(b){return '<div style="margin:6px 0">'+esc(b.noiDung)+'</div><div class="muted">'+[b.khau,b.xuLy,Number(b.tienBu)?fmtTien(b.tienBu):'',b.khachDon,b.anhHuong].filter(function(v){return v}).map(esc).join(' · ')+'</div>'+(b.anh?'<div class="muted">Ảnh: <a href="'+esc(b.anh)+'" target="_blank" rel="noopener">mở</a></div>':'')};
+ var h='<div style="font-weight:800;margin:2px 6px">Chờ xác nhận ('+d.choXacNhan.length+')</div>';
+ h+=d.choXacNhan.length?d.choXacNhan.map(function(b){return '<div class="glass" style="font-size:13.5px">'+head(b)+'<div style="margin-top:4px"><b>'+esc(b.nguoiBao)+'</b> '+(b.tuBao?'tự nhận lỗi của mình':'báo hộ, ly của <b>'+esc(b.nguoiLam)+'</b>')+'</div>'+body(b)+
+  '<label class="row" style="font-size:13px;margin:8px 0"><input type="checkbox" data-h="'+b.id+'" '+(b.dungHan==='Y'?'checked':'')+' style="width:20px;height:20px"> Báo đúng hạn (trong 30 phút hoặc trước khi hết ca)</label>'+
+  '<select class="inp" data-m="'+b.id+'">'+muc+'</select><input class="inp" data-k="'+b.id+'" placeholder="Kỹ năng liên quan (vd Matcha chuẩn)" style="margin-top:8px"><input class="inp" data-c="'+b.id+'" placeholder="Ghi chú cho bạn ấy" style="margin-top:8px">'+
+  (b.tuBao?'<div class="muted" style="margin-top:6px">Tự nhận, đúng hạn, là lỗi thật: bạn ấy được +1 dũng cảm (tối đa 3 lần/tuần), mức 1 không trừ.</div>':'')+
+  '<button class="b3 full" data-x="'+b.id+'" style="margin-top:8px"><span style="position:relative">Xác nhận</span></button></div>'}).join(''):'<div class="glass empty">Không có báo lỗi đang chờ.</div>';
+ h+='<div style="font-weight:800;margin:10px 6px 2px">Sự cố quầy chưa xong ('+d.suCo.length+')</div>';
+ h+=d.suCo.length?d.suCo.map(function(b){return '<div class="glass" style="font-size:13.5px">'+head(b)+'<div style="margin-top:4px"><b>'+esc(b.nguoiBao)+'</b> · '+(BL_TT[b.trangThai]||'')+'</div>'+body(b)+'<div class="row" style="margin-top:8px"><button class="b3g" data-s="'+b.id+'|dang-xu-ly" style="flex:1">Đang xử lý</button><button class="b3" data-s="'+b.id+'|xong" style="flex:1">Xong</button></div></div>'}).join(''):'<div class="glass empty">Không có sự cố nào đang mở.</div>';
+ if(d.daXuLy.length)h+='<details class="glass"><summary style="cursor:pointer;font-weight:800">Đã xử lý 7 ngày qua ('+d.daXuLy.length+')</summary>'+d.daXuLy.map(function(b){return '<div style="padding:7px 0;border-bottom:1px dashed #DCE3E8;font-size:13px">'+head(b)+'<div><b>'+esc(b.nguoiLam||b.nguoiBao)+'</b> · '+(BL_TT[b.trangThai]||'')+(b.trangThai==='da-xac-nhan'?' mức '+esc(b.mucQL):'')+'</div><div>'+esc(b.noiDung)+'</div></div>'}).join('')+'</details>';
+ el.innerHTML=h;
+ el.querySelectorAll('[data-x]').forEach(function(b){b.onclick=function(){var id=b.dataset.x,m=el.querySelector('[data-m="'+id+'"]').value;if(m===''){toast('Chọn mức trước nhé');return}
+  gui(b,'qlXacNhanBaoCao',[S.token,id,m,el.querySelector('[data-k="'+id+'"]').value,el.querySelector('[data-c="'+id+'"]').value,el.querySelector('[data-h="'+id+'"]').checked?'Y':'N'],function(r){win('Đã xác nhận',r&&r.dungCam?'Bạn ấy được +'+r.dungCam+' điểm dũng cảm.':'');qlBC()})}});
+ el.querySelectorAll('[data-s]').forEach(function(b){b.onclick=function(){var p=b.dataset.s.split('|');gui(b,'qlCapNhatSuCo',[S.token,p[0],p[1],''],function(){win(p[1]==='xong'?'Đã đóng sự cố':'Đã ghi đang xử lý');qlBC()})}});
+}).catch(function(e){loiTai($('#qbc'),e,qlBC)})}
+
+</script>
 </body>
 </html>
