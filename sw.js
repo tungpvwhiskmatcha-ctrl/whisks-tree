@@ -1,5 +1,5 @@
 /* Service worker WHISK's Tree: mở nhanh + mở được khi mạng yếu. Dữ liệu điểm luôn lấy từ máy chủ, không lưu. */
-const V = 'wt-202612281500';
+const V = 'wt-202612281615';
 const SHELL = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
